@@ -1,5 +1,10 @@
 # Cats & Dogs Image Classifier
 
+[![CI](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 > A reproducible computer-vision project that classifies pet images as **cat** or **dog** using a Support Vector Machine (SVM).
 
 <p align="center">
@@ -31,10 +36,19 @@ The repository is intentionally built as a transparent baseline rather than a de
 | `predict.py` | Single-image inference with confidence display and an annotated preview image. |
 | `notebook.ipynb` | Exploratory academic walkthrough of the original methodology. |
 | `tests/` | Fast tests for grayscale conversion and supported dataset layouts. |
-| `.github/workflows/tests.yml` | Continuous integration workflow that runs the test suite. |
+| `.github/workflows/ci.yml` | Continuous integration: syntax check, ruff lint, and the test suite. |
 | `assets/` | Original visual assets used by this README. |
 | `results/` | Generated evaluation figures and JSON metrics. |
 | `artifacts/` | Local trained model bundles; intentionally ignored by Git. |
+
+## Features
+
+- **Transparent baseline** — a small, readable pipeline you can understand end to end in one sitting.
+- **Reproducible training** — stratified train/test split, cross-validated hyperparameter search, and a fixed random seed.
+- **Real evaluation** — accuracy, per-class report, confusion-matrix heatmap, and ROC/AUC curve saved to `results/`.
+- **Portable model bundle** — the saved artifact carries class names and image size, so `predict.py` needs no extra configuration.
+- **Annotated inference** — every prediction can be saved as a preview image with the label and confidence drawn on it.
+- **Dataset-free tests** — the test suite generates its own tiny images, so CI needs no download.
 
 ## Dataset layout
 
@@ -143,6 +157,14 @@ For a stronger next iteration, compare this baseline with a pretrained vision mo
 [2]: https://scikit-image.org/docs/stable/api/skimage.transform.html#skimage.transform.resize "scikit-image resize documentation"
 [3]: https://scikit-learn.org/stable/modules/model_evaluation.html "Scikit-learn model evaluation documentation"
 
-## License and dataset notice
+## Contributing
 
-No dataset is distributed with this repository. Add the appropriate license for the source code and confirm the separate dataset license before publishing trained artifacts or example images.
+Contributions are welcome — whether that is a bug report, a clearer docstring, or a better feature-extraction idea. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) first, then open an issue or a pull request. New contributors can start from the issues labelled [`good first issue`](https://github.com/abodjmal2004/ImageClassifier/labels/good%20first%20issue).
+
+## License
+
+Released under the [MIT License](LICENSE) — Copyright (c) 2026 Abd Alrahman Shohada.
+
+### Dataset notice
+
+No dataset is distributed with this repository. Confirm the dataset's own license before publishing trained artifacts or example images.
