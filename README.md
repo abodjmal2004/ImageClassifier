@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" alt="ImageClassifier" width="100%"></p>
+
 # Cats & Dogs Image Classifier
 
 [![CI](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml)
