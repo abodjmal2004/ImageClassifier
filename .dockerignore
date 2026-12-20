@@ -1,0 +1,14 @@
+.git/
+.gitignore
+.github/
+dataset/
+artifacts/
+results/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.joblib
+*.pkl

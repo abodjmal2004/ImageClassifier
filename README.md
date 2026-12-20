@@ -44,6 +44,7 @@ The repository is intentionally built as a transparent baseline rather than a de
 | `assets/` | Original visual assets used by this README. |
 | `results/` | Generated evaluation figures and JSON metrics. |
 | `artifacts/` | Local trained model bundles; intentionally ignored by Git. |
+| `Dockerfile` | One-command reproducible training environment (`python:3.11-slim` + `libgomp1`); see the Docker quick start below. |
 
 ## Features
 
@@ -91,6 +92,26 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+## Docker quick start
+
+No Python needed on the host — only Docker:
+
+```bash
+docker build -t imageclassifier .
+docker run --rm \
+  -v "$PWD/dataset:/app/dataset" \
+  -v "$PWD/artifacts:/app/artifacts" \
+  -v "$PWD/results:/app/results" \
+  imageclassifier python train.py --quick
+```
+
+`--quick` uses a small parameter grid, so the first run finishes in minutes. Drop it for the full search.
+`predict.py` works the same way:
+
+```bash
+docker run --rm -v "$PWD/dataset:/app/dataset" imageclassifier python predict.py dataset/catsAndDogs40/cat/image_001.jpg
 ```
 
 ## Train the model

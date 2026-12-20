@@ -38,6 +38,7 @@
 | `assets/` | الرسوم المستخدمة في النسخة الإنجليزية من README. |
 | `results/` | صور التقييم وملفات مقاييس JSON التي تُنشأ محليًا. |
 | `artifacts/` | حزم النماذج المدرَّبة محليًا؛ يستثنيها Git. |
+| `Dockerfile` | بيئة تدريب قابلة للتكرار بأمر واحد (`python:3.11-slim` مع `libgomp1`)؛ راجع قسم التشغيل عبر Docker أدناه. |
 
 ## المزايا
 
@@ -85,6 +86,26 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\\Scripts\\activate
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+## التشغيل السريع عبر Docker
+
+لا تحتاج تثبيت Python على جهازك، يكفي Docker:
+
+```bash
+docker build -t imageclassifier .
+docker run --rm \
+  -v "$PWD/dataset:/app/dataset" \
+  -v "$PWD/artifacts:/app/artifacts" \
+  -v "$PWD/results:/app/results" \
+  imageclassifier python train.py --quick
+```
+
+خيار `--quick` يستخدم شبكة معلمات صغيرة فينتهي أول تدريب خلال دقائق؛ احذفه للتجربة الكاملة.
+ويعمل `predict.py` بالطريقة نفسها:
+
+```bash
+docker run --rm -v "$PWD/dataset:/app/dataset" imageclassifier python predict.py dataset/catsAndDogs40/cat/image_001.jpg
 ```
 
 ## تدريب النموذج
