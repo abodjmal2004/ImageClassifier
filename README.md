@@ -2,6 +2,8 @@
 
 # Cats & Dogs Image Classifier
 
+**English** | [العربية](README.ar.md)
+
 [![CI](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml/badge.svg)](https://github.com/abodjmal2004/ImageClassifier/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-SVM-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
