@@ -128,6 +128,9 @@ For a faster demonstration run with a smaller search grid:
 python train.py --quick
 ```
 
+With the default `--cv 3`, keep at least five training images per class **after** the test split.
+Each training fold needs enough examples for three-way probability calibration, even with `--quick`.
+
 Custom paths and cross-validation settings are also supported:
 
 ```bash

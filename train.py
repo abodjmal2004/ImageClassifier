@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+from math import ceil
 from pathlib import Path
 
 import joblib
@@ -21,6 +23,7 @@ from utils import (
 CATEGORIES = ["cat", "dog"]
 IMAGE_SIZE = (40, 40)
 RANDOM_STATE = 42
+CALIBRATION_FOLDS = 3
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -56,6 +59,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def train(args: argparse.Namespace) -> dict:
+    if args.cv < 2:
+        raise ValueError("--cv must be at least 2.")
+
     print("Loading and preprocessing images...")
     X, y = load_and_preprocess_data(args.data_dir, CATEGORIES, IMAGE_SIZE)
     if len(set(y.tolist())) < len(CATEGORIES):
@@ -70,6 +76,18 @@ def train(args: argparse.Namespace) -> dict:
     )
     print(f"Train samples: {len(y_train)} | Test samples: {len(y_test)}")
 
+    # Each outer fold holds out up to ceil(n / cv) images of a class.
+    # The remaining images must cover every inner calibration fold.
+    required = ceil(CALIBRATION_FOLDS * args.cv / (args.cv - 1))
+    counts = Counter(y_train)
+    for label, category in enumerate(CATEGORIES):
+        if counts[label] < required:
+            raise ValueError(
+                f"With --cv {args.cv}, probability calibration needs at least {required} "
+                f"training images per class after the split. Found {counts[label]} for "
+                f"{category}. Add more images or reduce --test-size."
+            )
+
     parameter_grid = (
         {"estimator__C": [1, 10], "estimator__gamma": ["scale"], "estimator__kernel": ["rbf"]}
         if args.quick
@@ -82,7 +100,7 @@ def train(args: argparse.Namespace) -> dict:
     search = GridSearchCV(
         estimator=CalibratedClassifierCV(
             estimator=SVC(class_weight="balanced", random_state=RANDOM_STATE),
-            cv=3,
+            cv=CALIBRATION_FOLDS,
         ),
         param_grid=parameter_grid,
         cv=args.cv,
